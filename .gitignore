@@ -1,0 +1,59 @@
+# Build products
+build/
+dist/
+*.egg-info/
+*.so
+*.o
+__pycache__/
+*.py[cod]
+
+# Runtime output
+output/
+vis/
+visualizations/
+runs/
+reproduction_logs/
+log_dir/
+*.log
+events.out.tfevents.*
+wandb/
+
+# Model assets, large datasets, and generated point clouds stay local.
+data/*
+external_data/*
+!external_data/README.md
+weights/*
+!weights/README.md
+checkpoints/*
+!checkpoints/README.md
+Mask2Former/ckpts/*
+!Mask2Former/ckpts/README.md
+Mask2Former/mced_points_*/
+Mask2Former/vis_mced_*/
+Mask2Former/vis_*/
+DenseMap/ip_basic/demos/outputs/
+detectron2/detectron2/model_zoo/configs
+
+# Spreadsheets and other local files
+*.ods
+*.xlsx
+*.xls
+artifacts/
+
+# Local environments, caches, and secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editor/OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
