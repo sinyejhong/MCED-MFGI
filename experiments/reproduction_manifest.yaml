@@ -1,0 +1,27 @@
+schema_version: 1
+
+experiments:
+  vod:
+    group: main_result
+    dataset: vod
+    config: tools/cfgs/model_configs/mced_mfgi_vod.yaml
+    checkpoint: weights/mced_mfgi_vod.pth
+    virtual_points: vod
+    expected:
+      eaa_map: 62.16
+      dc_map: 81.70
+      distance_map: [70.24, 59.79, 40.52]
+
+  tj4d:
+    group: main_result
+    dataset: tj4d
+    config: tools/cfgs/model_configs/mced_mfgi_tj4d.yaml
+    checkpoint: weights/mced_mfgi_tj4d.pth
+    virtual_points: tj4d
+    expected:
+      map_3d: 42.73
+      map_bev: 47.49
+
+virtual_point_inputs:
+  vod: external_data/vod_virtual_points
+  tj4d: external_data/tj4d_virtual_points

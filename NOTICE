@@ -1,0 +1,106 @@
+MCED-MFGI
+Implementation of "Preserving Radar Measurements in Camera and 4D mmWave
+Radar Fusion for 3D Object Detection".
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project contains code derived from the third-party projects listed below.
+Files derived from these projects have been modified for this project, and
+new files have been added. Modified files carry a modification notice in their
+header. The copyright and license notices contained in the original files are
+retained. Where a license is not stated in this repository, refer to the
+upstream project.
+
+pcdet/, tools/, setup.py
+    Derived from HGSFusion (https://github.com/garfield-cpp/HGSFusion),
+    Apache License 2.0, which builds on OpenPCDet
+    (https://github.com/open-mmlab/OpenPCDet), Apache License 2.0.
+    Files in these directories have been modified and new files have been
+    added, including the MFGI fusion module in pcdet/models/fusion/ and the
+    configurations in tools/cfgs/.
+
+pcdet/models/backbones_3d/vfe/image_vfe_modules/
+pcdet/models/detectors/caddn.py
+    Camera branch derived from CaDDN (https://github.com/TRAILab/CaDDN),
+    through HGSFusion and OpenPCDet. Modified.
+
+pcdet/models/backbones_3d/vfe/pillarnet_modules/lss_fpn_multi_scale.py
+    Adapted from FPN_LSS in BEVDet (https://github.com/HuangJunJie2017/BEVDet),
+    Copyright (c) Phigent Robotics, Apache License 2.0. Modified.
+
+pcdet/models/backbones_2d/resnet_modules/custom_resnet.py
+pcdet/models/backbones_2d/resnet_modules/lss_fpn.py
+    Copyright (c) Phigent Robotics (BEVDet), through HGSFusion. The license
+    is not stated in these files; see the upstream project.
+
+pcdet/models/fusion/modules/learned_pos_encoding.py
+    Adapted from MMCV 1.x (https://github.com/open-mmlab/mmcv),
+    Copyright (c) OpenMMLab, Apache License 2.0.
+
+pcdet/models/fusion/modules/multi_scale_deformable_attn_function.py
+    From BEVFormer (https://github.com/fundamentalvision/BEVFormer),
+    Copyright (c) OpenMMLab, modified by Zhiqi Li.
+
+pcdet/models/backbones_image/swin.py
+pcdet/models/backbones_image/img_neck/generalized_lss.py
+pcdet/models/model_utils/swin_utils.py
+pcdet/models/backbones_3d/vfe/image_vfe_modules/ffn/ddn/yoloxpafpn.py
+pcdet/datasets/kitti/tj4d_utils.py (part of the file)
+pcdet/utils/common_utils.py (init_dist_slurm)
+    From MMDetection (https://github.com/open-mmlab/mmdetection) or other
+    OpenMMLab code, Copyright (c) OpenMMLab where stated, through HGSFusion
+    and OpenPCDet. The license is not stated in these files; see the upstream
+    project.
+
+Other files in pcdet/ and tools/ name their origin in a header or docstring
+(CenterPoint, second.pytorch, BEVFusion, CornerNet, PyTorch, and the
+PointNet++ operators in pcdet/ops/pointnet2/). They are inherited from
+HGSFusion and OpenPCDet with those notes; see the upstream projects.
+
+pcdet/datasets/kitti/kitti_object_eval_python/
+    From kitti-object-eval-python
+    (https://github.com/traveller59/kitti-object-eval-python), through
+    OpenPCDet, MIT License (see the LICENSE file in that directory).
+
+pcdet/utils/rotate_iou_cpu.py
+pcdet/datasets/kitti/kitti_object_eval_python/rotate_iou.py
+    Based on RRPN-revise (https://github.com/hongzhenwang/RRPN-revise),
+    MIT License.
+
+Mask2Former/
+    From Mask2Former (https://github.com/facebookresearch/Mask2Former),
+    Copyright (c) 2022 Meta, Inc., MIT License (see Mask2Former/LICENSE).
+    The deformable attention operators in
+    Mask2Former/mask2former/modeling/pixel_decoder/ops/ are from Deformable
+    DETR (https://github.com/fundamentalvision/Deformable-DETR), Copyright (c)
+    2020 SenseTime, Apache License 2.0, modified from
+    Deformable-Convolution-V2-PyTorch
+    (https://github.com/chengdazhi/Deformable-Convolution-V2-PyTorch). Their
+    headers refer to a LICENSE file that is not in that directory; the full
+    text of the Apache License 2.0 is in the root LICENSE file.
+    The Swin Transformer backbone (mask2former/modeling/backbone/swin.py) is
+    Copyright (c) 2021 Microsoft, MIT License.
+    mask2former/modeling/criterion.py, matcher.py, four files in
+    modeling/transformer_decoder/, utils/misc.py, and two dataset mappers in
+    data/dataset_mappers/ are modified from DETR
+    (https://github.com/facebookresearch/detr); see the upstream project for
+    its license.
+    Modified files: mask2former/maskformer_model.py,
+    mask2former/modeling/transformer_decoder/position_encoding.py,
+    configs/cityscapes/instance-segmentation/Base-Cityscapes-InstanceSegmentation.yaml.
+    Added files: demo/mced_vod.py, demo/mced_tj4d.py, demo/mced/,
+    demo/configs/mced_vod.yaml, demo/configs/mced_tj4d.yaml, ckpts/README.md.
+    demo/nusc_image_projection.py is taken from HGSFusion.
+    demo/predictor.py is copied from Detectron2.
+
+detectron2/
+    From Detectron2 (https://github.com/facebookresearch/detectron2),
+    Copyright (c) Facebook, Inc. and its affiliates, Apache License 2.0
+    (see detectron2/LICENSE).
+    Modified files: detectron2/config/lazy.py, detectron2/engine/defaults.py.
+
+DenseMap/ip_basic/
+    From IP-Basic (https://github.com/kujason/ip_basic),
+    Copyright (c) 2018 Jason Ku, MIT License (see DenseMap/ip_basic/LICENSE).
+    demos/depth_completion_vod.py and demos/depth_completion_tj4d.py are
+    adapted from demos/depth_completion.py.
